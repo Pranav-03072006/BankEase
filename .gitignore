@@ -1,0 +1,14 @@
+node_modules/
+.env
+build/
+nbproject/
+web/images/bankease11.gif
+web/images/bank5.gif
+web/images/bank4.gif
+web/images/bank17.gif
+web/images/bank18.gif
+web/images/bank20.gif
+web/images/bank222.gif
+web/images/bank223.gif
+web/images/bank224.gif
+*.log

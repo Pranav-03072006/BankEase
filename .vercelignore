@@ -1,0 +1,29 @@
+# Build & Java artifacts
+build/
+nbproject/
+src/
+build.xml
+Dockerfile
+railway.json
+*.jar
+
+# Large unused multimedia assets
+web/images/bankease11.gif
+web/images/bank5.gif
+web/images/bank4.gif
+web/images/bank17.gif
+web/images/bank18.gif
+web/images/bank20.gif
+web/images/bank222.gif
+web/images/bank223.gif
+web/images/bank224.gif
+web/images/bank1.jpg
+web/images/bank2.jpg
+web/images/login1.jpg
+web/images/login2.jpg
+web/images/images.png
+
+# Node & Environment
+node_modules/
+.env
+.git

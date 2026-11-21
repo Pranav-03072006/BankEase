@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BankEase - Staff / Admin Login</title>
+    <style>
+body {
+    background-image: url('/images/back.gif'); 
+    background-repeat: no-repeat;
+    background-size: cover;
+    height: 100%;
+    width: 100%;
+}
+.frontdiv {
+    background-color: rgba(255,239,230,0.6);
+    width: 100%;
+    height: 100%;
+}
+.logo {
+    width: 300px;
+    margin-left: 100px;
+    position: relative;
+    animation: bankease3 1s;
+}
+@keyframes bankease3 { from { top: -100%; } to { top: 0%; } }
+.menu {
+    margin-left: 480px;
+    margin-top: -45px;
+    position: relative;
+    animation: bankease1 1s;
+}
+@keyframes bankease1 { from { top: -100%; } to { top: 0%; } }
+.option {
+    font-size: 18px;
+    width: 300px;
+    margin-left: 1300px;
+    margin-top: -55px;
+    position: relative;
+    animation: bankease4 1s;
+}
+@keyframes bankease4 { from { top: -100%; } to { top: 0%; } }
+.tabtheme {
+    text-transform: uppercase;
+    font-size: 18px;
+    font-family: arial;
+    height: 40px;
+    margin-top: -60px;
+    width: 550px;
+}
+a { color: black; text-decoration: none; }
+.box:hover { background-color: rgba(139,105,20,0.5); }
+.formtheme {
+    margin-left: 480px;
+    background-color: rgba(255,239,230,0.6);
+    color: white;
+    width: 550px;
+    height: 380px;
+    margin-top: 100px;
+    font-family: arial;
+    font-size: 12px;
+    border: double;
+    position: relative;
+    animation: bankease5 1s;
+}
+@keyframes bankease5 { from { top: 100%; } to { top: 0%; } }
+.buttontheme {
+    font-size: 18px;
+    width: 300px;
+    background-color: rgba(139,105,20,1.0);
+    color: white;
+    height: 30px;
+}
+.buttontheme:hover {
+    background-color: rgba(139,105,20,0.5);
+    color: white;
+}
+    </style>
+</head>
+<body>
+    <div class="frontdiv">
+        <div style="background-color:rgba(255,255,255,0.6);width:100%;height:80px;">
+            <div class="logo">
+                <a href="/home.jsp"><img src="/images/logo1.png" width="150px" height="80px"></a>
+            </div>
+            <div class="menu">
+                <table class='tabtheme'>
+                    <tr align='center'>
+                        <td class='box'><a href="/home.jsp">home</a></td>
+                        <td class='box'><a href="/about.jsp">about</a></td>
+                        <td class='box'><a href="/services.jsp">services</a></td>
+                        <td class='box'><a href="/contact.jsp">contact</a></td>
+                        <td class='box'><a href="/job.jsp">jobs</a></td>
+                    </tr>
+                </table>
+            </div>
+            <div class="option">
+                <table cellspacing="10px" cellpadding="10px">
+                    <tr align='center'>
+                        <td width="50%"><a href="/login.jsp" style="color:black;font-size: 18px">Client Login</a></td>
+                        <td width="50%"><a href="/auth.jsp" style="color:black;font-size: 18px;font-weight:bold">Admin</a></td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="formtheme">
+            <form action="/auth.jsp" method="POST">
+                <table cellspacing="45px" align="center" style="color: black">
+                    <tr align="center">
+                        <td colspan="2" style="text-transform: uppercase;color: chocolate;font-size:20px"><strong>Staff / Admin Log In</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>ID</strong></td>
+                        <td><input type="text" class="texttheme" name="adid" placeholder="Enter ID (default: admin)" style="width:100%;height:30px" required></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Password</strong></td>
+                        <td><input type="password" class="texttheme" name="pass" placeholder="Enter Password (default: admin123)" style="width:100%;height:30px" required></td>
+                    </tr>
+                    <% if (typeof error !== 'undefined' && error) { %>
+                    <tr align="center">
+                        <td colspan="2"><font color="red" style="font-size:20px">Invalid Id/Password</font></td>
+                    </tr>
+                    <% } %>
+                    <tr align="center">
+                        <td colspan="2"><input type="submit" name="log" value="Log In" class="buttontheme"></td>
+                    </tr>
+                </table>            
+            </form>
+        </div>
+    </div>
+</body>
+</html>
