@@ -23,7 +23,34 @@ app.use(session({
   cookie: { maxAge: 24 * 60 * 60 * 1000 }
 }));
 
-// Static files (Images from web/images)
+// Explicit PWA routes with strict headers (before express.static so headers always apply)
+const manifestHandler = (req, res) => {
+  res.setHeader('Content-Type', 'application/manifest+json; charset=utf-8');
+  res.setHeader('Cache-Control', 'public, max-age=3600');
+  res.sendFile(path.join(__dirname, 'public', 'manifest.webmanifest'));
+};
+app.get('/manifest.webmanifest', manifestHandler);
+app.get('/manifest.json', manifestHandler);
+
+app.get('/sw.js', (req, res) => {
+  res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
+  res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+  res.setHeader('Service-Worker-Allowed', '/');
+  res.sendFile(path.join(__dirname, 'public', 'sw.js'));
+});
+
+app.get('/pwa-install.js', (req, res) => {
+  res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
+  res.setHeader('Cache-Control', 'public, max-age=3600');
+  res.sendFile(path.join(__dirname, 'public', 'pwa-install.js'));
+});
+
+const offlineHandler = (req, res) => res.render('offline');
+app.get('/offline', offlineHandler);
+app.get('/offline.html', offlineHandler);
+
+// Static files (Public PWA assets & Images from web/images)
+app.use(express.static(path.join(__dirname, 'public')));
 app.use('/images', express.static(path.join(__dirname, 'web', 'images')));
 
 // Image alias handler: if a .png is requested that exists as .jpeg (e.g. s1.png -> s1.jpeg)
